@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 251 247 239;
+  --foreground: 0 61 36;
+  --border: 221 205 168;
+  --terra-500: 184 106 60;
+  --turmeric-500: 212 165 71;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01", "ss02";
+}
+
+::selection {
+  background: #00693e;
+  color: #fbf7ef;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0.24 0 0 0 0 0.14 0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.deco-ornament {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'><path d='M0 7h28M52 7h28M40 1l3 6-3 6-3-6z' stroke='%23003D24' stroke-width='0.6' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.wave-divider {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='8' viewBox='0 0 32 8'><path d='M0 4 Q 8 0 16 4 T 32 4' stroke='%23003D24' stroke-width='0.7' fill='none'/></svg>");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(0, 61, 36, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.pulse-ring { animation: pulse-ring 2.4s ease-in-out infinite; }
